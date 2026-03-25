@@ -1,0 +1,2439 @@
+{
+  "superman": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "heat_vision",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "freeze_breath",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "super_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "x_ray_vision",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "super_hearing",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "batman",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "World's Finest partnership, closest allies"
+      }
+    },
+    {
+      "to": "wonder_woman",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow founding member and ally"
+      }
+    },
+    {
+      "to": "flash_barry",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Frequently test their speed against each other"
+      }
+    },
+    {
+      "to": "supergirl",
+      "rel_type": "FAMILY_OF",
+      "properties": {
+        "description": "Cousin, both from Krypton"
+      }
+    },
+    {
+      "to": "steel",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Steel was inspired by Superman"
+      }
+    },
+    {
+      "to": "power_girl",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Parallel universe counterparts, both Kryptonian"
+      }
+    },
+    {
+      "to": "metropolis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "superhuman_strength": [],
+  "flight": [],
+  "invulnerability": [],
+  "heat_vision": [],
+  "freeze_breath": [],
+  "super_speed": [],
+  "x_ray_vision": [],
+  "super_hearing": [],
+  "batman": [
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "genius_intellect",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detective_skills",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "gadgetry",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "stealth",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "intimidation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "leader",
+        "status": "former"
+      }
+    },
+    {
+      "to": "batman_family",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "leader",
+        "status": "active"
+      }
+    },
+    {
+      "to": "nightwing",
+      "rel_type": "MENTOR_OF",
+      "properties": {
+        "description": "Batman trained Dick Grayson as Robin"
+      }
+    },
+    {
+      "to": "wonder_woman",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow founding member"
+      }
+    },
+    {
+      "to": "green_arrow",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Both non-powered heroes with similar methods"
+      }
+    },
+    {
+      "to": "huntress",
+      "rel_type": "MENTOR_OF",
+      "properties": {
+        "description": "Uneasy alliance, Huntress considered for Bat-family"
+      }
+    },
+    {
+      "to": "booster_gold",
+      "rel_type": "RIVAL_ALLY_OF",
+      "properties": {
+        "description": "Batman distrusted Booster's motives"
+      }
+    },
+    {
+      "to": "green_lantern_guy",
+      "rel_type": "RIVAL_ALLY_OF",
+      "properties": {
+        "description": "Famous one-punch confrontation"
+      }
+    },
+    {
+      "to": "gotham_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    },
+    {
+      "to": "batcave",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "base_of_operations"
+      }
+    }
+  ],
+  "peak_human_conditioning": [],
+  "martial_arts": [],
+  "genius_intellect": [],
+  "detective_skills": [],
+  "gadgetry": [],
+  "stealth": [],
+  "intimidation": [],
+  "wonder_woman": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "combat_mastery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "lasso_of_truth",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "divine_empowerment",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "wonder_girl",
+      "rel_type": "MENTOR_OF",
+      "properties": {
+        "description": "Cassie Sandsmark idolized and trained with Wonder Woman"
+      }
+    },
+    {
+      "to": "themyscira",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home"
+      }
+    }
+  ],
+  "combat_mastery": [],
+  "lasso_of_truth": [],
+  "divine_empowerment": [],
+  "superhuman_speed": [],
+  "flash_barry": [
+    {
+      "to": "super_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "time_travel",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "phasing",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "speed_force_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "infinite_mass_punch",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "elongated_man",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Close friends and frequent partners"
+      }
+    },
+    {
+      "to": "central_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "time_travel": [],
+  "phasing": [],
+  "speed_force_manipulation": [],
+  "infinite_mass_punch": [],
+  "green_lantern_hal": [
+    {
+      "to": "power_ring",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "construct_creation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_projection",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "force_fields",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "green_lantern_corps",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "sector_2814_lantern",
+        "status": "active"
+      }
+    },
+    {
+      "to": "green_arrow",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Famous road trip partners in 'Hard Travelling Heroes'"
+      }
+    },
+    {
+      "to": "green_lantern_john",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow Earth Green Lanterns"
+      }
+    },
+    {
+      "to": "green_lantern_guy",
+      "rel_type": "RIVAL_ALLY_OF",
+      "properties": {
+        "description": "Frequent rivals but ultimately allies"
+      }
+    },
+    {
+      "to": "green_lantern_kyle",
+      "rel_type": "MENTOR_OF",
+      "properties": {
+        "description": "Hal mentored Kyle in the GL Corps"
+      }
+    },
+    {
+      "to": "coast_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "power_ring": [],
+  "construct_creation": [],
+  "energy_projection": [],
+  "force_fields": [],
+  "aquaman": [
+    {
+      "to": "telepathy_with_sea_life",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "underwater_breathing",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_durability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "trident_mastery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "martian_manhunter",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow founding JLA members"
+      }
+    },
+    {
+      "to": "atlantis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "kingdom"
+      }
+    }
+  ],
+  "telepathy_with_sea_life": [],
+  "underwater_breathing": [],
+  "superhuman_durability": [],
+  "trident_mastery": [],
+  "martian_manhunter": [
+    {
+      "to": "shape_shifting",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "telepathy",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invisibility",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "intangibility",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "core_member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "leader",
+        "status": "former"
+      }
+    },
+    {
+      "to": "superman",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow alien heroes on Earth"
+      }
+    }
+  ],
+  "shape_shifting": [],
+  "telepathy": [],
+  "invisibility": [],
+  "intangibility": [],
+  "green_arrow": [
+    {
+      "to": "master_archer",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "trick_arrows",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "tactical_genius",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "joined": "JLA #4 (1961)",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "black_canary",
+      "rel_type": "ROMANTIC_PARTNER_OF",
+      "properties": {
+        "description": "Long-time romantic partners and teammates"
+      }
+    },
+    {
+      "to": "star_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "master_archer": [],
+  "trick_arrows": [],
+  "tactical_genius": [],
+  "black_canary": [
+    {
+      "to": "canary_cry",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "tactical_expertise",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "birds_of_prey",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "field_leader",
+        "status": "active"
+      }
+    },
+    {
+      "to": "huntress",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Close friends and Birds of Prey partners"
+      }
+    },
+    {
+      "to": "star_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "canary_cry": [],
+  "tactical_expertise": [],
+  "hawkman": [
+    {
+      "to": "flight_via_nth_metal",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "weapon_mastery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "archaeologist_expertise",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_society",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "hawkgirl",
+      "rel_type": "ROMANTIC_PARTNER_OF",
+      "properties": {
+        "description": "Reincarnated soulmates across lifetimes"
+      }
+    }
+  ],
+  "flight_via_nth_metal": [],
+  "weapon_mastery": [],
+  "archaeologist_expertise": [],
+  "hawkgirl": [
+    {
+      "to": "flight_via_nth_metal",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "weapon_mastery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "combat_expertise",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_society",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    }
+  ],
+  "combat_expertise": [],
+  "atom_ray": [
+    {
+      "to": "size_reduction",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "mass_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_density",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "travel_through_phone_lines",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "size_reduction": [],
+  "mass_manipulation": [],
+  "superhuman_density": [],
+  "travel_through_phone_lines": [],
+  "zatanna": [
+    {
+      "to": "sorcery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "reality_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "telekinesis",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "time_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "elemental_control",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "sorcery": [],
+  "reality_manipulation": [],
+  "telekinesis": [],
+  "time_manipulation": [],
+  "elemental_control": [],
+  "firestorm": [
+    {
+      "to": "nuclear_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "transmutation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_projection",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "captain_atom",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow nuclear-powered heroes"
+      }
+    }
+  ],
+  "nuclear_manipulation": [],
+  "transmutation": [],
+  "red_tornado": [
+    {
+      "to": "aerokinesis",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "tornado_generation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "android_physiology",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "aerokinesis": [],
+  "tornado_generation": [],
+  "android_physiology": [],
+  "elongated_man": [
+    {
+      "to": "body_stretching",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "contortion",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detective_skills",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "central_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "body_stretching": [],
+  "contortion": [],
+  "black_lightning": [
+    {
+      "to": "electrokinesis",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "lightning_generation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "force_fields",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_durability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "metropolis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "base_of_operations"
+      }
+    }
+  ],
+  "electrokinesis": [],
+  "lightning_generation": [],
+  "vixen": [
+    {
+      "to": "animal_mimicry",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "speed_mimicry",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "animal_senses",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "animal_mimicry": [],
+  "speed_mimicry": [],
+  "animal_senses": [],
+  "steel": [
+    {
+      "to": "powered_armor",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "weapons_engineering",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "genius_intellect",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "metropolis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "base_of_operations"
+      }
+    }
+  ],
+  "powered_armor": [],
+  "weapons_engineering": [],
+  "plastic_man": [
+    {
+      "to": "elasticity",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "shape_shifting",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "regeneration",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "immunity_to_telepathy",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "elasticity": [],
+  "regeneration": [],
+  "immunity_to_telepathy": [],
+  "green_lantern_john": [
+    {
+      "to": "power_ring",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "construct_creation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_projection",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "architectural_genius",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "green_lantern_corps",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "sector_2814_lantern",
+        "status": "active"
+      }
+    }
+  ],
+  "architectural_genius": [],
+  "green_lantern_guy": [
+    {
+      "to": "power_ring",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "construct_creation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_projection",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "warrior_ring",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "green_lantern_corps",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "sector_2814_lantern",
+        "status": "active"
+      }
+    }
+  ],
+  "warrior_ring": [],
+  "booster_gold": [
+    {
+      "to": "powered_suit",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "force_fields",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "time_travel",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "powered_suit": [],
+  "blue_beetle_ted": [
+    {
+      "to": "genius_intellect",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "bb_gun",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "bug_ship",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "booster_gold",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Best friends, comedic duo in JLI"
+      }
+    }
+  ],
+  "bb_gun": [],
+  "bug_ship": [],
+  "captain_atom": [
+    {
+      "to": "nuclear_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_absorption",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "time_travel",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_international",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "energy_absorption": [],
+  "shazam": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "speed_of_mercury",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "lightning_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "divine_wisdom",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "justice_society",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "fawcett_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "speed_of_mercury": [],
+  "lightning_manipulation": [],
+  "divine_wisdom": [],
+  "cyborg": [
+    {
+      "to": "cybernetic_enhancements",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "sonic_cannon",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "computer_interface",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "self_repair",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "founding_member_new52",
+        "status": "active"
+      }
+    },
+    {
+      "to": "teen_titans",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "cybernetic_enhancements": [],
+  "sonic_cannon": [],
+  "computer_interface": [],
+  "self_repair": [],
+  "power_girl": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "heat_vision",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "freeze_breath",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "super_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "justice_society",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    }
+  ],
+  "supergirl": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "heat_vision",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "freeze_breath",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "super_speed",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "x_ray_vision",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "gypsy": [
+    {
+      "to": "invisibility",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "illusion_casting",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "empathy",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "precognition",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "illusion_casting": [],
+  "empathy": [],
+  "precognition": [],
+  "vibe": [
+    {
+      "to": "vibrational_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "shockwave_generation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "vibration_blasts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "breach_dimensions",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_of_america",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "detroit_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "vibrational_manipulation": [],
+  "shockwave_generation": [],
+  "vibration_blasts": [],
+  "breach_dimensions": [],
+  "constantine": [
+    {
+      "to": "magic",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "occult_knowledge",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "exorcism",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "divination",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "leader",
+        "status": "active"
+      }
+    },
+    {
+      "to": "zatanna",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Former romantic partners and magical allies"
+      }
+    },
+    {
+      "to": "swamp_thing",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Frequent magical collaborators"
+      }
+    }
+  ],
+  "magic": [],
+  "occult_knowledge": [],
+  "manipulation": [],
+  "exorcism": [],
+  "divination": [],
+  "deadman": [
+    {
+      "to": "possession",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invisibility",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "intangibility",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    }
+  ],
+  "possession": [],
+  "swamp_thing": [
+    {
+      "to": "plant_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "regeneration",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "elemental_control",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "plant_travel",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "immortality",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "FOUNDED",
+      "properties": {}
+    },
+    {
+      "to": "justice_league_dark",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    }
+  ],
+  "plant_manipulation": [],
+  "plant_travel": [],
+  "immortality": [],
+  "wonder_girl": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "lasso_of_lightning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "divine_empowerment",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "teen_titans",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    }
+  ],
+  "lasso_of_lightning": [],
+  "stargirl": [
+    {
+      "to": "cosmic_staff",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "energy_manipulation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_society",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "power_girl",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow JSA members and friends"
+      }
+    }
+  ],
+  "cosmic_staff": [],
+  "energy_manipulation": [],
+  "nightwing": [
+    {
+      "to": "acrobatics",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "detective_skills",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "escrima_sticks",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "peak_human_conditioning",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "batman_family",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "teen_titans",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "leader",
+        "status": "former"
+      }
+    },
+    {
+      "to": "cyborg",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow Teen Titans and friends"
+      }
+    }
+  ],
+  "acrobatics": [],
+  "escrima_sticks": [],
+  "green_lantern_kyle": [
+    {
+      "to": "power_ring",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "construct_creation",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "white_lantern_power",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "ion_power",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "green_lantern_corps",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "sector_2814_lantern",
+        "status": "active"
+      }
+    }
+  ],
+  "white_lantern_power": [],
+  "ion_power": [],
+  "huntress": [
+    {
+      "to": "martial_arts",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "crossbow_mastery",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "acrobatics",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "tactical_genius",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "batman_family",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "associate",
+        "status": "active"
+      }
+    },
+    {
+      "to": "birds_of_prey",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "active"
+      }
+    },
+    {
+      "to": "gotham_city",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_city"
+      }
+    }
+  ],
+  "crossbow_mastery": [],
+  "orion": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "omega_beams",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "astro_force",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "flight_via_astro_glider",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "hand_to_hand_combat",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "big_barda",
+      "rel_type": "ALLY_OF",
+      "properties": {
+        "description": "Fellow New Gods from Apokolips/New Genesis"
+      }
+    },
+    {
+      "to": "new_genesis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_planet"
+      }
+    }
+  ],
+  "omega_beams": [],
+  "astro_force": [],
+  "flight_via_astro_glider": [],
+  "hand_to_hand_combat": [],
+  "big_barda": [
+    {
+      "to": "superhuman_strength",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "mega_rod",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "hand_to_hand_combat",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "invulnerability",
+      "rel_type": "HAS_ABILITY",
+      "properties": {}
+    },
+    {
+      "to": "justice_league",
+      "rel_type": "MEMBER_OF",
+      "properties": {
+        "role": "member",
+        "status": "former"
+      }
+    },
+    {
+      "to": "new_genesis",
+      "rel_type": "RESIDES_IN",
+      "properties": {
+        "type": "home_planet"
+      }
+    }
+  ],
+  "mega_rod": [],
+  "justice_league_of_america": [
+    {
+      "to": "happy_harbor_cave",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "justice_league": [
+    {
+      "to": "watchtower",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "justice_league_international": [
+    {
+      "to": "un_embassy",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "justice_league_dark": [
+    {
+      "to": "house_of_mystery",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "detroit_league": [
+    {
+      "to": "detroit_bunker",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "green_lantern_corps": [
+    {
+      "to": "oa",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "headquarters"
+      }
+    }
+  ],
+  "batman_family": [
+    {
+      "to": "batcave",
+      "rel_type": "BASED_AT",
+      "properties": {
+        "type": "primary_base"
+      }
+    }
+  ],
+  "birds_of_prey": [],
+  "teen_titans": [],
+  "justice_society": [],
+  "watchtower": [],
+  "happy_harbor_cave": [],
+  "un_embassy": [],
+  "house_of_mystery": [],
+  "detroit_bunker": [],
+  "metropolis": [],
+  "gotham_city": [],
+  "central_city": [],
+  "coast_city": [],
+  "atlantis": [],
+  "themyscira": [],
+  "oa": [],
+  "star_city": [],
+  "batcave": [],
+  "fawcett_city": [],
+  "new_genesis": []
+}

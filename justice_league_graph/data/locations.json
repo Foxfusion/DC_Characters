@@ -1,0 +1,150 @@
+{
+  "locations": [
+    {
+      "id": "watchtower",
+      "name": "Watchtower",
+      "type": "headquarters",
+      "location_type": "space_station",
+      "description": "The Justice League's orbital space station headquarters, located in Earth's orbit.",
+      "coordinates": "Earth orbit",
+      "teams": ["justice_league"]
+    },
+    {
+      "id": "happy_harbor_cave",
+      "name": "Secret Sanctuary",
+      "type": "headquarters",
+      "location_type": "cave",
+      "city": "Happy Harbor",
+      "state": "Rhode Island",
+      "country": "USA",
+      "description": "The original headquarters of the Justice League of America, located in a cave in Happy Harbor.",
+      "teams": ["justice_league_of_america"]
+    },
+    {
+      "id": "un_embassy",
+      "name": "United Nations Embassy",
+      "type": "headquarters",
+      "location_type": "building",
+      "city": "New York City",
+      "state": "New York",
+      "country": "USA",
+      "description": "The UN-sponsored headquarters of Justice League International.",
+      "teams": ["justice_league_international"]
+    },
+    {
+      "id": "house_of_mystery",
+      "name": "House of Mystery",
+      "type": "headquarters",
+      "location_type": "mystical_building",
+      "description": "A mysterious, sentient house used as the base for Justice League Dark.",
+      "teams": ["justice_league_dark"]
+    },
+    {
+      "id": "detroit_bunker",
+      "name": "Detroit Bunker",
+      "type": "headquarters",
+      "location_type": "bunker",
+      "city": "Detroit",
+      "state": "Michigan",
+      "country": "USA",
+      "description": "Underground headquarters used during the Detroit era of the JLA.",
+      "teams": ["detroit_league"]
+    },
+    {
+      "id": "metropolis",
+      "name": "Metropolis",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "Home city of Superman, known as the City of Tomorrow.",
+      "residents": ["superman", "steel", "black_lightning"]
+    },
+    {
+      "id": "gotham_city",
+      "name": "Gotham City",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "The dark and crime-ridden home city of Batman.",
+      "residents": ["batman", "huntress"]
+    },
+    {
+      "id": "central_city",
+      "name": "Central City",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "Home of The Flash Barry Allen.",
+      "residents": ["flash_barry", "elongated_man"]
+    },
+    {
+      "id": "coast_city",
+      "name": "Coast City",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "Home city of Hal Jordan, the Green Lantern.",
+      "residents": ["green_lantern_hal"]
+    },
+    {
+      "id": "atlantis",
+      "name": "Atlantis",
+      "type": "city",
+      "location_type": "underwater_kingdom",
+      "description": "The underwater kingdom ruled by Aquaman.",
+      "residents": ["aquaman"]
+    },
+    {
+      "id": "themyscira",
+      "name": "Themyscira",
+      "type": "city",
+      "location_type": "island",
+      "description": "The hidden island home of the Amazons and Wonder Woman.",
+      "residents": ["wonder_woman"]
+    },
+    {
+      "id": "oa",
+      "name": "Oa",
+      "type": "planet",
+      "location_type": "planet",
+      "description": "Home planet of the Guardians of the Universe and headquarters of the Green Lantern Corps.",
+      "teams": ["green_lantern_corps"]
+    },
+    {
+      "id": "star_city",
+      "name": "Star City",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "Home city of Green Arrow and Black Canary.",
+      "residents": ["green_arrow", "black_canary"]
+    },
+    {
+      "id": "batcave",
+      "name": "Batcave",
+      "type": "headquarters",
+      "location_type": "cave",
+      "city": "Gotham City",
+      "country": "USA",
+      "description": "Batman's underground base beneath Wayne Manor.",
+      "teams": ["batman_family"]
+    },
+    {
+      "id": "fawcett_city",
+      "name": "Fawcett City",
+      "type": "city",
+      "location_type": "fictional_city",
+      "country": "USA",
+      "description": "Home city of Shazam (Captain Marvel).",
+      "residents": ["shazam"]
+    },
+    {
+      "id": "new_genesis",
+      "name": "New Genesis",
+      "type": "planet",
+      "location_type": "planet",
+      "description": "Home planet of the New Gods, ruled by Highfather.",
+      "residents": ["orion", "big_barda"]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "teams": [
+    {
+      "id": "justice_league_of_america",
+      "name": "Justice League of America",
+      "abbreviation": "JLA",
+      "founded": "1960",
+      "first_appearance": "The Brave and the Bold #28 (1960)",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "happy_harbor_cave",
+      "description": "The original iteration of the Justice League, founded in 1960. The premier superhero team of the DC Universe.",
+      "founding_members": ["superman", "batman", "wonder_woman", "flash_barry", "green_lantern_hal", "aquaman", "martian_manhunter"],
+      "notable_eras": [
+        {
+          "era": "Original Era",
+          "years": "1960-1985",
+          "description": "Classic roster led by the original seven"
+        },
+        {
+          "era": "Detroit Era",
+          "years": "1984-1986",
+          "description": "Relocated to Detroit with new members Vibe, Gypsy, Vixen, Steel"
+        }
+      ]
+    },
+    {
+      "id": "justice_league",
+      "name": "Justice League",
+      "abbreviation": "JL",
+      "founded": "1987",
+      "first_appearance": "Justice League #1 (1987)",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "watchtower",
+      "description": "The rebranded Justice League after the original JLA disbanded. Later became Justice League International, then reverted to Justice League.",
+      "founding_members": ["batman", "green_lantern_guy", "blue_beetle_ted", "booster_gold", "martian_manhunter", "black_canary", "captain_atom"],
+      "notable_eras": [
+        {
+          "era": "Justice League International Era",
+          "years": "1987-1996",
+          "description": "International roster with comedic tone"
+        },
+        {
+          "era": "Morrison Era (JLA)",
+          "years": "1997-2004",
+          "description": "Return to Big Seven, darker tone"
+        },
+        {
+          "era": "New 52 Era",
+          "years": "2011-2016",
+          "description": "Rebooted roster with Cyborg replacing Martian Manhunter"
+        },
+        {
+          "era": "Rebirth Era",
+          "years": "2016-present",
+          "description": "Modern era with rotating roster"
+        }
+      ]
+    },
+    {
+      "id": "justice_league_international",
+      "name": "Justice League International",
+      "abbreviation": "JLI",
+      "founded": "1987",
+      "first_appearance": "Justice League International #7 (1988)",
+      "type": "superhero_team",
+      "status": "disbanded",
+      "base": "un_embassy",
+      "description": "The UN-sanctioned international version of the Justice League, known for its comedic elements.",
+      "founding_members": ["batman", "martian_manhunter", "blue_beetle_ted", "booster_gold", "captain_atom", "black_canary", "green_lantern_guy"]
+    },
+    {
+      "id": "justice_league_dark",
+      "name": "Justice League Dark",
+      "abbreviation": "JLD",
+      "founded": "2011",
+      "first_appearance": "Justice League Dark #1 (2011)",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "house_of_mystery",
+      "description": "The mystical division of the Justice League, handling supernatural threats.",
+      "founding_members": ["constantine", "deadman", "zatanna", "swamp_thing"]
+    },
+    {
+      "id": "detroit_league",
+      "name": "Justice League of America (Detroit)",
+      "abbreviation": "Detroit JLA",
+      "founded": "1984",
+      "first_appearance": "Justice League of America Annual #2 (1984)",
+      "type": "superhero_team",
+      "status": "disbanded",
+      "base": "detroit_bunker",
+      "description": "The Detroit-based iteration of the JLA with a new generation of heroes.",
+      "founding_members": ["martian_manhunter", "aquaman", "zatanna", "vixen", "steel", "gypsy", "vibe"]
+    },
+    {
+      "id": "green_lantern_corps",
+      "name": "Green Lantern Corps",
+      "abbreviation": "GLC",
+      "founded": "Unknown (ancient)",
+      "type": "intergalactic_police",
+      "status": "active",
+      "base": "oa",
+      "description": "The intergalactic police force empowered by will power and green power rings.",
+      "members": ["green_lantern_hal", "green_lantern_john", "green_lantern_guy", "green_lantern_kyle"]
+    },
+    {
+      "id": "batman_family",
+      "name": "Batman Family",
+      "abbreviation": "Bat-Family",
+      "type": "vigilante_network",
+      "status": "active",
+      "base": "batcave",
+      "description": "Batman's extended network of allies and protégés.",
+      "members": ["batman", "nightwing", "huntress"]
+    },
+    {
+      "id": "birds_of_prey",
+      "name": "Birds of Prey",
+      "abbreviation": "BoP",
+      "founded": "1996",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "clocktower",
+      "description": "An all-female (mostly) team of heroes led by Oracle.",
+      "members": ["black_canary", "huntress"]
+    },
+    {
+      "id": "teen_titans",
+      "name": "Teen Titans",
+      "abbreviation": "TT",
+      "founded": "1964",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "titans_tower",
+      "description": "Team of young DC heroes, many sidekicks of Justice League members.",
+      "members": ["cyborg", "nightwing", "wonder_girl"]
+    },
+    {
+      "id": "justice_society",
+      "name": "Justice Society of America",
+      "abbreviation": "JSA",
+      "founded": "1940",
+      "type": "superhero_team",
+      "status": "active",
+      "base": "jsa_brownstone",
+      "description": "The original superhero team, predecessors to the Justice League.",
+      "members": ["hawkman", "hawkgirl", "shazam", "power_girl", "stargirl"]
+    }
+  ]
+}
