@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justice League Graph Database</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a1a;
+    color: #e0e0f0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a1a3e 0%, #0d1b3e 50%, #1a1a3e 100%);
+    border-bottom: 2px solid #2a4a8a;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 20px rgba(0,60,200,0.3);
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #4fc3f7, #7c4dff, #e040fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+  }
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+    font-size: 12px;
+    color: #8899bb;
+  }
+  .stat-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 4px 10px;
+  }
+  .stat-badge span { color: #4fc3f7; font-weight: 700; }
+
+  /* Layout */
+  .main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* Left sidebar */
+  .sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    background: #0d0d20;
+    border-right: 1px solid #1a2a4a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel {
+    padding: 14px;
+    border-bottom: 1px solid #1a2a4a;
+  }
+  .panel-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 10px;
+  }
+
+  /* Filter chips */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .chip.active { opacity: 1; }
+  .chip.inactive { opacity: 0.35; }
+  .chip-character { background: rgba(79,195,247,0.15); border-color: #4fc3f7; color: #4fc3f7; }
+  .chip-team     { background: rgba(255,213,79,0.15); border-color: #ffd54f; color: #ffd54f; }
+  .chip-location { background: rgba(102,187,106,0.15); border-color: #66bb6a; color: #66bb6a; }
+
+  /* Relationship filter */
+  .rel-list { display: flex; flex-direction: column; gap: 4px; }
+  .rel-toggle {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; cursor: pointer; padding: 3px 0;
+  }
+  .rel-toggle input { cursor: pointer; accent-color: #4fc3f7; }
+  .rel-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* Six Degrees panel */
+  .six-deg { padding: 14px; flex: 1; overflow-y: auto; }
+  .six-deg select {
+    width: 100%;
+    background: #111128;
+    border: 1px solid #2a4a8a;
+    color: #e0e0f0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .six-deg select:focus { outline: none; border-color: #4fc3f7; }
+  .find-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1565c0, #7c4dff);
+    border: none;
+    color: white;
+    padding: 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .find-btn:hover { opacity: 0.85; }
+  .find-btn:active { opacity: 0.7; }
+
+  .path-result {
+    background: #0a0a20;
+    border: 1px solid #2a4a8a;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 60px;
+  }
+  .path-empty { color: #445; font-size: 12px; text-align: center; padding: 12px 0; }
+  .path-step {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .path-node {
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .path-node:hover { background: rgba(79,195,247,0.25); }
+  .path-node.team-node {
+    background: rgba(255,213,79,0.1);
+    border-color: rgba(255,213,79,0.3);
+    color: #ffd54f;
+  }
+  .path-node.loc-node {
+    background: rgba(102,187,106,0.1);
+    border-color: rgba(102,187,106,0.3);
+    color: #66bb6a;
+  }
+  .path-arrow { color: #4a4a6a; font-size: 14px; }
+  .degrees-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #1565c0, #7c4dff);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .no-path { color: #e57373; font-size: 12px; text-align: center; padding: 8px 0; }
+
+  /* Node info panel */
+  .info-panel {
+    padding: 14px;
+    border-top: 1px solid #1a2a4a;
+    min-height: 120px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .info-name { font-size: 16px; font-weight: 700; color: #e0e0f0; margin-bottom: 2px; }
+  .info-real { font-size: 11px; color: #8899bb; margin-bottom: 8px; }
+  .info-row { font-size: 11px; color: #9999bb; margin-bottom: 3px; }
+  .info-row span { color: #4fc3f7; }
+  .info-empty { color: #445; font-size: 12px; }
+
+  /* Graph canvas */
+  .graph-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #0d0d28 0%, #080810 100%);
+  }
+  svg { width: 100%; height: 100%; }
+
+  /* Node styles */
+  .node circle {
+    stroke-width: 2;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .node circle:hover { filter: brightness(1.4); }
+  .node.selected circle { stroke-width: 3; filter: brightness(1.5); }
+  .node.highlighted circle { filter: brightness(1.6) drop-shadow(0 0 8px currentColor); }
+  .node.dimmed circle { opacity: 0.15; }
+  .node.dimmed text { opacity: 0.1; }
+
+  .node text {
+    font-size: 10px;
+    fill: #ccd;
+    pointer-events: none;
+    text-anchor: middle;
+    dominant-baseline: hanging;
+  }
+
+  /* Edge styles */
+  .link {
+    stroke-opacity: 0.55;
+    stroke-width: 1.5;
+  }
+  .link.highlighted {
+    stroke-opacity: 1;
+    stroke-width: 3;
+  }
+  .link.dimmed {
+    stroke-opacity: 0.04;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    background: rgba(10,10,30,0.95);
+    border: 1px solid #2a4a8a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    pointer-events: none;
+    max-width: 220px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    z-index: 100;
+    display: none;
+  }
+  .tooltip strong { color: #4fc3f7; display: block; margin-bottom: 4px; }
+
+  /* Legend */
+  .legend {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(10,10,30,0.9);
+    border: 1px solid #1a2a4a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+  .legend-title { color: #4fc3f7; font-weight: 700; margin-bottom: 8px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; color: #9999bb; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-line { width: 20px; height: 2px; flex-shrink: 0; }
+
+  /* Controls */
+  .controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ctrl-btn {
+    background: rgba(10,10,30,0.9);
+    border: 1px solid #2a4a8a;
+    color: #e0e0f0;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .ctrl-btn:hover { background: rgba(30,30,60,0.9); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Justice League · Graph DB</div>
+  <div class="header-stats">
+    <div class="stat-badge"><span id="stat-nodes">0</span> nodes</div>
+    <div class="stat-badge"><span id="stat-edges">0</span> edges</div>
+    <div class="stat-badge"><span id="stat-chars">0</span> characters</div>
+    <div class="stat-badge"><span id="stat-teams">0</span> teams</div>
+  </div>
+</header>
+
+<div class="main">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Node type filter -->
+    <div class="panel">
+      <div class="panel-title">Node Types</div>
+      <div class="filter-row">
+        <div class="chip chip-character active" data-type="Character" onclick="toggleNodeType(this)">Characters</div>
+        <div class="chip chip-team active" data-type="Team" onclick="toggleNodeType(this)">Teams</div>
+        <div class="chip chip-location active" data-type="Location" onclick="toggleNodeType(this)">Locations</div>
+      </div>
+    </div>
+
+    <!-- Relationship filter -->
+    <div class="panel">
+      <div class="panel-title">Relationships</div>
+      <div class="rel-list" id="rel-list"></div>
+    </div>
+
+    <!-- Six Degrees -->
+    <div class="six-deg">
+      <div class="panel-title">Six Degrees of Separation</div>
+      <select id="from-select"><option value="">— From character —</option></select>
+      <select id="to-select"><option value="">— To character —</option></select>
+      <button class="find-btn" onclick="findPath()">FIND PATH</button>
+      <div class="path-result" id="path-result">
+        <div class="path-empty">Select two characters and click Find Path</div>
+      </div>
+    </div>
+
+    <!-- Node info -->
+    <div class="info-panel" id="info-panel">
+      <div class="info-empty">Click a node to see details</div>
+    </div>
+  </div>
+
+  <!-- Graph -->
+  <div class="graph-wrap" id="graph-wrap">
+    <svg id="graph-svg"></svg>
+    <div class="tooltip" id="tooltip"></div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="zoomIn()" title="Zoom in">+</button>
+      <button class="ctrl-btn" onclick="zoomOut()" title="Zoom out">−</button>
+      <button class="ctrl-btn" onclick="resetZoom()" title="Reset" style="font-size:11px;">⌂</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<script>
+// ─── Data ─────────────────────────────────────────────────────────────────
+const RAW = {"nodes": [{"id": "superman", "label": "Character", "name": "Superman", "real_name": "Clark Kent / Kal-El", "species": "Kryptonian", "status": "active", "base": "Metropolis", "first_appearance": "Action Comics #1 (1938)"}, {"id": "batman", "label": "Character", "name": "Batman", "real_name": "Bruce Wayne", "species": "Human", "status": "active", "base": "Gotham City", "first_appearance": "Detective Comics #27 (1939)"}, {"id": "wonder_woman", "label": "Character", "name": "Wonder Woman", "real_name": "Diana Prince / Diana of Themyscira", "species": "Demi-god / Amazon", "status": "active", "base": "Themyscira / Washington D.C.", "first_appearance": "All Star Comics #8 (1941)"}, {"id": "flash_barry", "label": "Character", "name": "The Flash", "real_name": "Barry Allen", "species": "Human (metahuman)", "status": "active", "base": "Central City", "first_appearance": "Showcase #4 (1956)"}, {"id": "green_lantern_hal", "label": "Character", "name": "Green Lantern", "real_name": "Hal Jordan", "species": "Human", "status": "active", "base": "Coast City", "first_appearance": "Showcase #22 (1959)"}, {"id": "aquaman", "label": "Character", "name": "Aquaman", "real_name": "Arthur Curry / Orin", "species": "Atlantean/Human hybrid", "status": "active", "base": "Atlantis", "first_appearance": "More Fun Comics #73 (1941)"}, {"id": "martian_manhunter", "label": "Character", "name": "Martian Manhunter", "real_name": "J'onn J'onzz", "species": "Martian", "status": "active", "base": "Happy Harbor / Watchtower", "first_appearance": "Detective Comics #225 (1955)"}, {"id": "green_arrow", "label": "Character", "name": "Green Arrow", "real_name": "Oliver Queen", "species": "Human", "status": "active", "base": "Star City", "first_appearance": "More Fun Comics #73 (1941)"}, {"id": "black_canary", "label": "Character", "name": "Black Canary", "real_name": "Dinah Lance", "species": "Human (metahuman)", "status": "active", "base": "Star City", "first_appearance": "Flash Comics #86 (1947)"}, {"id": "hawkman", "label": "Character", "name": "Hawkman", "real_name": "Carter Hall / Katar Hol", "species": "Human (reincarnated) / Thanagarian", "status": "active", "base": "St. Roch", "first_appearance": "Flash Comics #1 (1940)"}, {"id": "hawkgirl", "label": "Character", "name": "Hawkgirl", "real_name": "Shiera Sanders Hall / Kendra Saunders", "species": "Human (reincarnated)", "status": "active", "base": "St. Roch", "first_appearance": "Flash Comics #1 (1940)"}, {"id": "atom_ray", "label": "Character", "name": "The Atom", "real_name": "Ray Palmer", "species": "Human", "status": "active", "base": "Ivy Town", "first_appearance": "Showcase #34 (1961)"}, {"id": "zatanna", "label": "Character", "name": "Zatanna", "real_name": "Zatanna Zatara", "species": "Human (homo magi)", "status": "active", "base": "San Francisco", "first_appearance": "Hawkman #4 (1964)"}, {"id": "firestorm", "label": "Character", "name": "Firestorm", "real_name": "Ronnie Raymond / Jason Rusch", "species": "Human (metahuman)", "status": "active", "base": "New York City", "first_appearance": "Firestorm #1 (1978)"}, {"id": "red_tornado", "label": "Character", "name": "Red Tornado", "real_name": "John Smith", "species": "Android", "status": "active", "base": "Happy Harbor", "first_appearance": "Justice League of America #64 (1968)"}, {"id": "elongated_man", "label": "Character", "name": "Elongated Man", "real_name": "Ralph Dibny", "species": "Human (metahuman)", "status": "deceased", "base": "Central City", "first_appearance": "The Flash #112 (1960)"}, {"id": "black_lightning", "label": "Character", "name": "Black Lightning", "real_name": "Jefferson Pierce", "species": "Human (metahuman)", "status": "active", "base": "Metropolis", "first_appearance": "Black Lightning #1 (1977)"}, {"id": "vixen", "label": "Character", "name": "Vixen", "real_name": "Mari Jiwe McCabe", "species": "Human (metahuman)", "status": "active", "base": "Detroit", "first_appearance": "Action Comics #521 (1981)"}, {"id": "steel", "label": "Character", "name": "Steel", "real_name": "John Henry Irons", "species": "Human", "status": "active", "base": "Washington D.C.", "first_appearance": "Adventures of Superman #500 (1993)"}, {"id": "plastic_man", "label": "Character", "name": "Plastic Man", "real_name": "Patrick 'Eel' O'Brian", "species": "Human (metahuman)", "status": "active", "base": "New York City", "first_appearance": "Police Comics #1 (1941)"}, {"id": "green_lantern_john", "label": "Character", "name": "Green Lantern", "real_name": "John Stewart", "species": "Human", "status": "active", "base": "Detroit", "first_appearance": "Green Lantern #87 (1971)"}, {"id": "green_lantern_guy", "label": "Character", "name": "Green Lantern", "real_name": "Guy Gardner", "species": "Human", "status": "active", "base": "New York City", "first_appearance": "Green Lantern #59 (1968)"}, {"id": "booster_gold", "label": "Character", "name": "Booster Gold", "real_name": "Michael Jon Carter", "species": "Human", "status": "active", "base": "New York City", "first_appearance": "Booster Gold #1 (1986)"}, {"id": "blue_beetle_ted", "label": "Character", "name": "Blue Beetle", "real_name": "Ted Kord", "species": "Human", "status": "deceased", "base": "Chicago", "first_appearance": "Captain Atom #83 (1966)"}, {"id": "captain_atom", "label": "Character", "name": "Captain Atom", "real_name": "Nathaniel Adam", "species": "Human (metahuman)", "status": "active", "base": "New York City", "first_appearance": "Space Adventures #33 (1960)"}, {"id": "shazam", "label": "Character", "name": "Shazam", "real_name": "Billy Batson", "species": "Human (empowered)", "status": "active", "base": "Fawcett City", "first_appearance": "Whiz Comics #2 (1940)"}, {"id": "cyborg", "label": "Character", "name": "Cyborg", "real_name": "Victor Stone", "species": "Human (cybernetic)", "status": "active", "base": "Detroit", "first_appearance": "DC Comics Presents #26 (1980)"}, {"id": "power_girl", "label": "Character", "name": "Power Girl", "real_name": "Kara Zor-L", "species": "Kryptonian", "status": "active", "base": "New York City", "first_appearance": "All Star Comics #58 (1976)"}, {"id": "supergirl", "label": "Character", "name": "Supergirl", "real_name": "Kara Zor-El", "species": "Kryptonian", "status": "active", "base": "National City", "first_appearance": "Action Comics #252 (1959)"}, {"id": "gypsy", "label": "Character", "name": "Gypsy", "real_name": "Cynthia 'Cindy' Reynolds", "species": "Human (metahuman)", "status": "active", "base": "Detroit", "first_appearance": "Justice League of America Annual #2 (1984)"}, {"id": "vibe", "label": "Character", "name": "Vibe", "real_name": "Cisco Ramon / Francisco Ramon", "species": "Human (metahuman)", "status": "active", "base": "Detroit", "first_appearance": "Justice League of America Annual #2 (1984)"}, {"id": "constantine", "label": "Character", "name": "John Constantine", "real_name": "John Constantine", "species": "Human (occult master)", "status": "active", "base": "Liverpool / London", "first_appearance": "Swamp Thing #37 (1985)"}, {"id": "deadman", "label": "Character", "name": "Deadman", "real_name": "Boston Brand", "species": "Ghost", "status": "deceased_active", "base": "Limbo", "first_appearance": "Strange Adventures #205 (1967)"}, {"id": "swamp_thing", "label": "Character", "name": "Swamp Thing", "real_name": "Alec Holland", "species": "Plant Elemental", "status": "active", "base": "Louisiana Swamps", "first_appearance": "House of Secrets #92 (1971)"}, {"id": "wonder_girl", "label": "Character", "name": "Wonder Girl", "real_name": "Cassandra 'Cassie' Sandsmark", "species": "Demi-god", "status": "active", "base": "Gateway City", "first_appearance": "Wonder Woman #105 (1996)"}, {"id": "stargirl", "label": "Character", "name": "Stargirl", "real_name": "Courtney Whitmore", "species": "Human (empowered)", "status": "active", "base": "Blue Valley", "first_appearance": "Stars and S.T.R.I.P.E. #0 (1999)"}, {"id": "nightwing", "label": "Character", "name": "Nightwing", "real_name": "Dick Grayson", "species": "Human", "status": "active", "base": "Bl\u00fcdhaven", "first_appearance": "Detective Comics #38 (1940)"}, {"id": "green_lantern_kyle", "label": "Character", "name": "Green Lantern", "real_name": "Kyle Rayner", "species": "Human", "status": "active", "base": "New York City", "first_appearance": "Green Lantern #48 (1994)"}, {"id": "huntress", "label": "Character", "name": "Huntress", "real_name": "Helena Bertinelli", "species": "Human", "status": "active", "base": "Gotham City", "first_appearance": "Huntress #1 (1989)"}, {"id": "orion", "label": "Character", "name": "Orion", "real_name": "Orion", "species": "New God", "status": "active", "base": "New Genesis", "first_appearance": "New Gods #1 (1971)"}, {"id": "big_barda", "label": "Character", "name": "Big Barda", "real_name": "Barda Free", "species": "New God", "status": "active", "base": "Suburbia", "first_appearance": "Mister Miracle #4 (1971)"}, {"id": "justice_league_of_america", "label": "Team", "name": "Justice League of America", "real_name": "", "species": "", "status": "active", "base": "happy_harbor_cave", "first_appearance": "The Brave and the Bold #28 (1960)"}, {"id": "justice_league", "label": "Team", "name": "Justice League", "real_name": "", "species": "", "status": "active", "base": "watchtower", "first_appearance": "Justice League #1 (1987)"}, {"id": "justice_league_international", "label": "Team", "name": "Justice League International", "real_name": "", "species": "", "status": "disbanded", "base": "un_embassy", "first_appearance": "Justice League International #7 (1988)"}, {"id": "justice_league_dark", "label": "Team", "name": "Justice League Dark", "real_name": "", "species": "", "status": "active", "base": "house_of_mystery", "first_appearance": "Justice League Dark #1 (2011)"}, {"id": "detroit_league", "label": "Team", "name": "Justice League of America (Detroit)", "real_name": "", "species": "", "status": "disbanded", "base": "detroit_bunker", "first_appearance": "Justice League of America Annual #2 (1984)"}, {"id": "green_lantern_corps", "label": "Team", "name": "Green Lantern Corps", "real_name": "", "species": "", "status": "active", "base": "oa", "first_appearance": ""}, {"id": "batman_family", "label": "Team", "name": "Batman Family", "real_name": "", "species": "", "status": "active", "base": "batcave", "first_appearance": ""}, {"id": "birds_of_prey", "label": "Team", "name": "Birds of Prey", "real_name": "", "species": "", "status": "active", "base": "clocktower", "first_appearance": ""}, {"id": "teen_titans", "label": "Team", "name": "Teen Titans", "real_name": "", "species": "", "status": "active", "base": "titans_tower", "first_appearance": ""}, {"id": "justice_society", "label": "Team", "name": "Justice Society of America", "real_name": "", "species": "", "status": "active", "base": "jsa_brownstone", "first_appearance": ""}, {"id": "watchtower", "label": "Location", "name": "Watchtower", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "happy_harbor_cave", "label": "Location", "name": "Secret Sanctuary", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "un_embassy", "label": "Location", "name": "United Nations Embassy", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "house_of_mystery", "label": "Location", "name": "House of Mystery", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "detroit_bunker", "label": "Location", "name": "Detroit Bunker", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "metropolis", "label": "Location", "name": "Metropolis", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "gotham_city", "label": "Location", "name": "Gotham City", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "central_city", "label": "Location", "name": "Central City", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "coast_city", "label": "Location", "name": "Coast City", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "atlantis", "label": "Location", "name": "Atlantis", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "themyscira", "label": "Location", "name": "Themyscira", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "oa", "label": "Location", "name": "Oa", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "star_city", "label": "Location", "name": "Star City", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "batcave", "label": "Location", "name": "Batcave", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "fawcett_city", "label": "Location", "name": "Fawcett City", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}, {"id": "new_genesis", "label": "Location", "name": "New Genesis", "real_name": "", "species": "", "status": "", "base": "", "first_appearance": ""}], "links": [{"source": "superman", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "batman", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "wonder_woman", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "flash_barry", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "green_lantern_hal", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "aquaman", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "martian_manhunter", "target": "justice_league_of_america", "type": "FOUNDED", "props": {}}, {"source": "batman", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "green_lantern_guy", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "blue_beetle_ted", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "booster_gold", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "martian_manhunter", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "black_canary", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "captain_atom", "target": "justice_league", "type": "FOUNDED", "props": {}}, {"source": "batman", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "martian_manhunter", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "blue_beetle_ted", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "booster_gold", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "captain_atom", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "black_canary", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "green_lantern_guy", "target": "justice_league_international", "type": "FOUNDED", "props": {}}, {"source": "constantine", "target": "justice_league_dark", "type": "FOUNDED", "props": {}}, {"source": "deadman", "target": "justice_league_dark", "type": "FOUNDED", "props": {}}, {"source": "zatanna", "target": "justice_league_dark", "type": "FOUNDED", "props": {}}, {"source": "swamp_thing", "target": "justice_league_dark", "type": "FOUNDED", "props": {}}, {"source": "martian_manhunter", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "aquaman", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "zatanna", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "vixen", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "steel", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "gypsy", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "vibe", "target": "detroit_league", "type": "FOUNDED", "props": {}}, {"source": "superman", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "batman", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "wonder_woman", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "flash_barry", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "green_lantern_hal", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "aquaman", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "martian_manhunter", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "founding_member", "status": "active"}}, {"source": "green_arrow", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "joined": "JLA #4 (1961)", "status": "former"}}, {"source": "black_canary", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "hawkman", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "hawkgirl", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "atom_ray", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "zatanna", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "elongated_man", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "red_tornado", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "plastic_man", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "firestorm", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "green_lantern_john", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "vixen", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "steel", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "gypsy", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "vibe", "target": "justice_league_of_america", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "superman", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "batman", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "wonder_woman", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "flash_barry", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "green_lantern_hal", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "aquaman", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "active"}}, {"source": "martian_manhunter", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "core_member", "status": "former"}}, {"source": "cyborg", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "founding_member_new52", "status": "active"}}, {"source": "shazam", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "green_arrow", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "black_canary", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "zatanna", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "firestorm", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "green_lantern_john", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "green_lantern_kyle", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "black_lightning", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "vixen", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "steel", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "plastic_man", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "huntress", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "orion", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "big_barda", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "supergirl", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "power_girl", "target": "justice_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "batman", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "leader", "status": "former"}}, {"source": "martian_manhunter", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "blue_beetle_ted", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "booster_gold", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "captain_atom", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "black_canary", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "green_lantern_guy", "target": "justice_league_international", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "constantine", "target": "justice_league_dark", "type": "MEMBER_OF", "props": {"role": "leader", "status": "active"}}, {"source": "deadman", "target": "justice_league_dark", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "zatanna", "target": "justice_league_dark", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "swamp_thing", "target": "justice_league_dark", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "martian_manhunter", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "leader", "status": "former"}}, {"source": "aquaman", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "zatanna", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "vixen", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "steel", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "gypsy", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "vibe", "target": "detroit_league", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "green_lantern_hal", "target": "green_lantern_corps", "type": "MEMBER_OF", "props": {"role": "sector_2814_lantern", "status": "active"}}, {"source": "green_lantern_john", "target": "green_lantern_corps", "type": "MEMBER_OF", "props": {"role": "sector_2814_lantern", "status": "active"}}, {"source": "green_lantern_guy", "target": "green_lantern_corps", "type": "MEMBER_OF", "props": {"role": "sector_2814_lantern", "status": "active"}}, {"source": "green_lantern_kyle", "target": "green_lantern_corps", "type": "MEMBER_OF", "props": {"role": "sector_2814_lantern", "status": "active"}}, {"source": "batman", "target": "batman_family", "type": "MEMBER_OF", "props": {"role": "leader", "status": "active"}}, {"source": "nightwing", "target": "batman_family", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "huntress", "target": "batman_family", "type": "MEMBER_OF", "props": {"role": "associate", "status": "active"}}, {"source": "black_canary", "target": "birds_of_prey", "type": "MEMBER_OF", "props": {"role": "field_leader", "status": "active"}}, {"source": "huntress", "target": "birds_of_prey", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "cyborg", "target": "teen_titans", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "nightwing", "target": "teen_titans", "type": "MEMBER_OF", "props": {"role": "leader", "status": "former"}}, {"source": "wonder_girl", "target": "teen_titans", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "hawkman", "target": "justice_society", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "hawkgirl", "target": "justice_society", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "shazam", "target": "justice_society", "type": "MEMBER_OF", "props": {"role": "member", "status": "former"}}, {"source": "power_girl", "target": "justice_society", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "stargirl", "target": "justice_society", "type": "MEMBER_OF", "props": {"role": "member", "status": "active"}}, {"source": "superman", "target": "batman", "type": "ALLY_OF", "props": {"description": "World's Finest partnership, closest allies"}}, {"source": "superman", "target": "wonder_woman", "type": "ALLY_OF", "props": {"description": "Fellow founding member and ally"}}, {"source": "superman", "target": "flash_barry", "type": "ALLY_OF", "props": {"description": "Frequently test their speed against each other"}}, {"source": "superman", "target": "supergirl", "type": "FAMILY_OF", "props": {"description": "Cousin, both from Krypton"}}, {"source": "superman", "target": "steel", "type": "ALLY_OF", "props": {"description": "Steel was inspired by Superman"}}, {"source": "batman", "target": "nightwing", "type": "MENTOR_OF", "props": {"description": "Batman trained Dick Grayson as Robin"}}, {"source": "batman", "target": "wonder_woman", "type": "ALLY_OF", "props": {"description": "Fellow founding member"}}, {"source": "batman", "target": "green_arrow", "type": "ALLY_OF", "props": {"description": "Both non-powered heroes with similar methods"}}, {"source": "batman", "target": "huntress", "type": "MENTOR_OF", "props": {"description": "Uneasy alliance, Huntress considered for Bat-family"}}, {"source": "green_arrow", "target": "black_canary", "type": "ROMANTIC_PARTNER_OF", "props": {"description": "Long-time romantic partners and teammates"}}, {"source": "hawkman", "target": "hawkgirl", "type": "ROMANTIC_PARTNER_OF", "props": {"description": "Reincarnated soulmates across lifetimes"}}, {"source": "flash_barry", "target": "elongated_man", "type": "ALLY_OF", "props": {"description": "Close friends and frequent partners"}}, {"source": "green_lantern_hal", "target": "green_arrow", "type": "ALLY_OF", "props": {"description": "Famous road trip partners in 'Hard Travelling Heroes'"}}, {"source": "blue_beetle_ted", "target": "booster_gold", "type": "ALLY_OF", "props": {"description": "Best friends, comedic duo in JLI"}}, {"source": "martian_manhunter", "target": "superman", "type": "ALLY_OF", "props": {"description": "Fellow alien heroes on Earth"}}, {"source": "nightwing", "target": "cyborg", "type": "ALLY_OF", "props": {"description": "Fellow Teen Titans and friends"}}, {"source": "wonder_woman", "target": "wonder_girl", "type": "MENTOR_OF", "props": {"description": "Cassie Sandsmark idolized and trained with Wonder Woman"}}, {"source": "black_canary", "target": "huntress", "type": "ALLY_OF", "props": {"description": "Close friends and Birds of Prey partners"}}, {"source": "superman", "target": "power_girl", "type": "ALLY_OF", "props": {"description": "Parallel universe counterparts, both Kryptonian"}}, {"source": "constantine", "target": "zatanna", "type": "ALLY_OF", "props": {"description": "Former romantic partners and magical allies"}}, {"source": "constantine", "target": "swamp_thing", "type": "ALLY_OF", "props": {"description": "Frequent magical collaborators"}}, {"source": "green_lantern_hal", "target": "green_lantern_john", "type": "ALLY_OF", "props": {"description": "Fellow Earth Green Lanterns"}}, {"source": "green_lantern_hal", "target": "green_lantern_guy", "type": "RIVAL_ALLY_OF", "props": {"description": "Frequent rivals but ultimately allies"}}, {"source": "green_lantern_hal", "target": "green_lantern_kyle", "type": "MENTOR_OF", "props": {"description": "Hal mentored Kyle in the GL Corps"}}, {"source": "aquaman", "target": "martian_manhunter", "type": "ALLY_OF", "props": {"description": "Fellow founding JLA members"}}, {"source": "firestorm", "target": "captain_atom", "type": "ALLY_OF", "props": {"description": "Fellow nuclear-powered heroes"}}, {"source": "orion", "target": "big_barda", "type": "ALLY_OF", "props": {"description": "Fellow New Gods from Apokolips/New Genesis"}}, {"source": "batman", "target": "booster_gold", "type": "RIVAL_ALLY_OF", "props": {"description": "Batman distrusted Booster's motives"}}, {"source": "batman", "target": "green_lantern_guy", "type": "RIVAL_ALLY_OF", "props": {"description": "Famous one-punch confrontation"}}, {"source": "stargirl", "target": "power_girl", "type": "ALLY_OF", "props": {"description": "Fellow JSA members and friends"}}, {"source": "justice_league", "target": "watchtower", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "justice_league_of_america", "target": "happy_harbor_cave", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "justice_league_international", "target": "un_embassy", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "justice_league_dark", "target": "house_of_mystery", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "detroit_league", "target": "detroit_bunker", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "green_lantern_corps", "target": "oa", "type": "BASED_AT", "props": {"type": "headquarters"}}, {"source": "batman_family", "target": "batcave", "type": "BASED_AT", "props": {"type": "primary_base"}}, {"source": "superman", "target": "metropolis", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "batman", "target": "gotham_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "batman", "target": "batcave", "type": "RESIDES_IN", "props": {"type": "base_of_operations"}}, {"source": "wonder_woman", "target": "themyscira", "type": "RESIDES_IN", "props": {"type": "home"}}, {"source": "flash_barry", "target": "central_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "green_lantern_hal", "target": "coast_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "aquaman", "target": "atlantis", "type": "RESIDES_IN", "props": {"type": "kingdom"}}, {"source": "green_arrow", "target": "star_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "black_canary", "target": "star_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "shazam", "target": "fawcett_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "orion", "target": "new_genesis", "type": "RESIDES_IN", "props": {"type": "home_planet"}}, {"source": "big_barda", "target": "new_genesis", "type": "RESIDES_IN", "props": {"type": "home_planet"}}, {"source": "elongated_man", "target": "central_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}, {"source": "steel", "target": "metropolis", "type": "RESIDES_IN", "props": {"type": "base_of_operations"}}, {"source": "black_lightning", "target": "metropolis", "type": "RESIDES_IN", "props": {"type": "base_of_operations"}}, {"source": "huntress", "target": "gotham_city", "type": "RESIDES_IN", "props": {"type": "home_city"}}], "char_ids": ["superman", "batman", "wonder_woman", "flash_barry", "green_lantern_hal", "aquaman", "martian_manhunter", "green_arrow", "black_canary", "hawkman", "hawkgirl", "atom_ray", "zatanna", "firestorm", "red_tornado", "elongated_man", "black_lightning", "vixen", "steel", "plastic_man", "green_lantern_john", "green_lantern_guy", "booster_gold", "blue_beetle_ted", "captain_atom", "shazam", "cyborg", "power_girl", "supergirl", "gypsy", "vibe", "constantine", "deadman", "swamp_thing", "wonder_girl", "stargirl", "nightwing", "green_lantern_kyle", "huntress", "orion", "big_barda"]};
+
+// ─── Config ───────────────────────────────────────────────────────────────
+const NODE_COLOR = {
+  Character: '#4fc3f7',
+  Team:      '#ffd54f',
+  Location:  '#66bb6a',
+};
+const NODE_RADIUS = {
+  Character: 9,
+  Team:      13,
+  Location:  8,
+};
+
+const REL_COLOR = {
+  MEMBER_OF:           '#4488dd',
+  FOUNDED:             '#7c4dff',
+  ALLY_OF:             '#4fc3f7',
+  RIVAL_ALLY_OF:       '#ff7043',
+  ROMANTIC_PARTNER_OF: '#f48fb1',
+  MENTOR_OF:           '#ffb300',
+  FAMILY_OF:           '#ef9a9a',
+  BASED_AT:            '#66bb6a',
+  RESIDES_IN:          '#80cbc4',
+};
+
+// ─── State ────────────────────────────────────────────────────────────────
+let visibleTypes = new Set(['Character', 'Team', 'Location']);
+let visibleRels  = new Set(Object.keys(REL_COLOR));
+let selectedNode = null;
+let pathNodeIds  = new Set();
+
+// ─── Graph init ───────────────────────────────────────────────────────────
+const wrap = document.getElementById('graph-wrap');
+const svg  = d3.select('#graph-svg');
+const g    = svg.append('g');
+
+// Zoom
+const zoom = d3.zoom()
+  .scaleExtent([0.1, 4])
+  .on('zoom', e => g.attr('transform', e.transform));
+svg.call(zoom);
+
+function zoomIn()    { svg.transition().call(zoom.scaleBy, 1.4); }
+function zoomOut()   { svg.transition().call(zoom.scaleBy, 0.7); }
+function resetZoom() { svg.transition().call(zoom.transform, d3.zoomIdentity); }
+
+// Arrow markers
+const defs = svg.append('defs');
+Object.entries(REL_COLOR).forEach(([type, color]) => {
+  defs.append('marker')
+    .attr('id', `arrow-${type}`)
+    .attr('viewBox', '0 -5 10 10')
+    .attr('refX', 22).attr('refY', 0)
+    .attr('markerWidth', 6).attr('markerHeight', 6)
+    .attr('orient', 'auto')
+    .append('path')
+    .attr('d', 'M0,-5L10,0L0,5')
+    .attr('fill', color);
+});
+
+// ─── Build graph ──────────────────────────────────────────────────────────
+let simulation, linkSel, nodeSel;
+
+function buildGraph() {
+  g.selectAll('*').remove();
+
+  const nodes = RAW.nodes.filter(n => visibleTypes.has(n.label));
+  const nodeSet = new Set(nodes.map(n => n.id));
+  const links = RAW.links.filter(l =>
+    visibleRels.has(l.type) &&
+    nodeSet.has(l.source.id || l.source) &&
+    nodeSet.has(l.target.id || l.target)
+  );
+
+  // Clone for simulation
+  const simNodes = nodes.map(n => ({...n}));
+  const nodeById = new Map(simNodes.map(n => [n.id, n]));
+  const simLinks = links.map(l => ({
+    ...l,
+    source: nodeById.get(l.source.id || l.source),
+    target: nodeById.get(l.target.id || l.target),
+  })).filter(l => l.source && l.target);
+
+  // Simulation
+  if (simulation) simulation.stop();
+  simulation = d3.forceSimulation(simNodes)
+    .force('link', d3.forceLink(simLinks).id(d => d.id).distance(d => {
+      if (d.source.label === 'Team' || d.target.label === 'Team') return 90;
+      if (d.source.label === 'Location' || d.target.label === 'Location') return 70;
+      return 60;
+    }))
+    .force('charge', d3.forceManyBody().strength(-180))
+    .force('center', d3.forceCenter(wrap.clientWidth / 2, wrap.clientHeight / 2))
+    .force('collide', d3.forceCollide().radius(d => NODE_RADIUS[d.label] + 14));
+
+  // Links
+  linkSel = g.append('g').attr('class', 'links')
+    .selectAll('line')
+    .data(simLinks)
+    .join('line')
+    .attr('class', 'link')
+    .attr('stroke', d => REL_COLOR[d.type] || '#444')
+    .attr('marker-end', d => `url(#arrow-${d.type})`);
+
+  // Nodes
+  const nodeG = g.append('g').attr('class', 'nodes')
+    .selectAll('g')
+    .data(simNodes)
+    .join('g')
+    .attr('class', 'node')
+    .call(d3.drag()
+      .on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag',  (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on('end',   (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; })
+    )
+    .on('click', (e, d) => { e.stopPropagation(); selectNode(d); })
+    .on('mouseover', showTooltip)
+    .on('mousemove', moveTooltip)
+    .on('mouseout', hideTooltip);
+
+  nodeG.append('circle')
+    .attr('r', d => NODE_RADIUS[d.label])
+    .attr('fill', d => NODE_COLOR[d.label] + '33')
+    .attr('stroke', d => NODE_COLOR[d.label]);
+
+  nodeG.append('text')
+    .attr('dy', d => NODE_RADIUS[d.label] + 3)
+    .text(d => d.name.length > 16 ? d.name.slice(0,14)+'…' : d.name);
+
+  nodeSel = nodeG;
+
+  svg.on('click', () => { selectedNode = null; clearHighlight(); clearInfo(); });
+
+  simulation.on('tick', () => {
+    linkSel
+      .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+  });
+
+  // Re-apply highlights if path active
+  if (pathNodeIds.size) applyPathHighlight();
+}
+
+// ─── Highlight ────────────────────────────────────────────────────────────
+function clearHighlight() {
+  if (!nodeSel) return;
+  nodeSel.classed('selected', false).classed('highlighted', false).classed('dimmed', false);
+  linkSel.classed('highlighted', false).classed('dimmed', false);
+}
+
+function selectNode(d) {
+  if (!nodeSel) return;
+  selectedNode = d;
+  const connectedIds = new Set([d.id]);
+  linkSel.each(l => {
+    const sid = l.source.id || l.source;
+    const tid = l.target.id || l.target;
+    if (sid === d.id || tid === d.id) {
+      connectedIds.add(sid);
+      connectedIds.add(tid);
+    }
+  });
+  nodeSel
+    .classed('selected', n => n.id === d.id)
+    .classed('highlighted', n => n.id !== d.id && connectedIds.has(n.id))
+    .classed('dimmed', n => !connectedIds.has(n.id));
+  linkSel
+    .classed('highlighted', l => (l.source.id||l.source) === d.id || (l.target.id||l.target) === d.id)
+    .classed('dimmed',      l => (l.source.id||l.source) !== d.id && (l.target.id||l.target) !== d.id);
+  showInfo(d);
+}
+
+function applyPathHighlight() {
+  if (!nodeSel || !pathNodeIds.size) return;
+  nodeSel
+    .classed('highlighted', d => pathNodeIds.has(d.id))
+    .classed('dimmed', d => !pathNodeIds.has(d.id));
+  linkSel
+    .classed('highlighted', l => pathNodeIds.has(l.source.id||l.source) && pathNodeIds.has(l.target.id||l.target))
+    .classed('dimmed', l => !(pathNodeIds.has(l.source.id||l.source) && pathNodeIds.has(l.target.id||l.target)));
+}
+
+// ─── Info panel ───────────────────────────────────────────────────────────
+function showInfo(d) {
+  const p = document.getElementById('info-panel');
+  const statusColor = d.status === 'active' ? '#66bb6a' : d.status === 'deceased' ? '#ef5350' : '#ffa726';
+  p.innerHTML = `
+    <div class="info-name">${d.name}</div>
+    ${d.real_name ? `<div class="info-real">${d.real_name}</div>` : ''}
+    ${d.label === 'Character' ? `
+      <div class="info-row">Species: <span>${d.species || '—'}</span></div>
+      <div class="info-row">Status: <span style="color:${statusColor}">${d.status || '—'}</span></div>
+      <div class="info-row">Base: <span>${d.base || '—'}</span></div>
+      <div class="info-row">First: <span>${d.first_appearance || '—'}</span></div>
+    ` : ''}
+    ${d.label === 'Team' ? `
+      <div class="info-row">Type: <span>${d.type || '—'}</span></div>
+      <div class="info-row">Status: <span style="color:${statusColor}">${d.status || '—'}</span></div>
+      <div class="info-row">Founded: <span>${d.founded || '—'}</span></div>
+    ` : ''}
+  `;
+}
+function clearInfo() {
+  document.getElementById('info-panel').innerHTML = '<div class="info-empty">Click a node to see details</div>';
+}
+
+// ─── Tooltip ──────────────────────────────────────────────────────────────
+const tooltip = document.getElementById('tooltip');
+function showTooltip(e, d) {
+  tooltip.style.display = 'block';
+  tooltip.innerHTML = `<strong>${d.name}</strong>${d.real_name ? `<div style="color:#8899bb;font-size:11px">${d.real_name}</div>` : ''}<div style="color:#666;margin-top:4px;font-size:10px">${d.label}</div>`;
+  moveTooltip(e);
+}
+function moveTooltip(e) {
+  const rect = wrap.getBoundingClientRect();
+  tooltip.style.left = (e.clientX - rect.left + 12) + 'px';
+  tooltip.style.top  = (e.clientY - rect.top  - 10) + 'px';
+}
+function hideTooltip() { tooltip.style.display = 'none'; }
+
+// ─── BFS (client-side) ────────────────────────────────────────────────────
+function bfs(fromId, toId) {
+  const adj = {};
+  RAW.nodes.forEach(n => { adj[n.id] = []; });
+  RAW.links.forEach(l => {
+    const s = l.source.id || l.source;
+    const t = l.target.id || l.target;
+    if (adj[s] !== undefined) adj[s].push(t);
+    if (adj[t] !== undefined) adj[t].push(s);
+  });
+  if (!adj[fromId] || !adj[toId]) return null;
+  if (fromId === toId) return [fromId];
+  const visited = new Set([fromId]);
+  const queue = [[fromId]];
+  while (queue.length) {
+    const path = queue.shift();
+    const cur = path[path.length - 1];
+    for (const nb of (adj[cur] || [])) {
+      if (nb === toId) return [...path, nb];
+      if (!visited.has(nb)) { visited.add(nb); queue.push([...path, nb]); }
+    }
+  }
+  return null;
+}
+
+function nodeById(id) { return RAW.nodes.find(n => n.id === id); }
+
+function findPath() {
+  const from = document.getElementById('from-select').value;
+  const to   = document.getElementById('to-select').value;
+  const res  = document.getElementById('path-result');
+
+  if (!from || !to) { res.innerHTML = '<div class="path-empty">Please select both characters</div>'; return; }
+  if (from === to)  { res.innerHTML = '<div class="path-empty">Select two different characters</div>'; return; }
+
+  const path = bfs(from, to);
+  if (!path) {
+    pathNodeIds = new Set();
+    clearHighlight();
+    res.innerHTML = '<div class="no-path">No connection found</div>';
+    return;
+  }
+
+  pathNodeIds = new Set(path);
+  applyPathHighlight();
+
+  const degrees = path.length - 1;
+  let html = `<div class="degrees-badge">${degrees} degree${degrees !== 1 ? 's' : ''} of separation</div>`;
+  path.forEach((id, i) => {
+    const n = nodeById(id);
+    if (!n) return;
+    const cls = n.label === 'Team' ? 'team-node' : n.label === 'Location' ? 'loc-node' : '';
+    html += `<div class="path-step">
+      <div class="path-node ${cls}" onclick="selectNodeById('${id}')">${n.name}</div>
+      ${i < path.length - 1 ? '<span class="path-arrow">→</span>' : ''}
+    </div>`;
+  });
+  res.innerHTML = html;
+}
+
+function selectNodeById(id) {
+  if (!nodeSel) return;
+  const d = nodeSel.data().find(n => n.id === id);
+  if (d) selectNode(d);
+}
+
+// ─── Filters ──────────────────────────────────────────────────────────────
+function toggleNodeType(chip) {
+  const type = chip.dataset.type;
+  if (visibleTypes.has(type)) {
+    if (visibleTypes.size === 1) return;
+    visibleTypes.delete(type);
+    chip.classList.remove('active');
+    chip.classList.add('inactive');
+  } else {
+    visibleTypes.add(type);
+    chip.classList.add('active');
+    chip.classList.remove('inactive');
+  }
+  pathNodeIds = new Set();
+  buildGraph();
+}
+
+function buildRelList() {
+  const container = document.getElementById('rel-list');
+  Object.entries(REL_COLOR).forEach(([type, color]) => {
+    const label = type.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    const div = document.createElement('div');
+    div.className = 'rel-toggle';
+    div.innerHTML = `
+      <input type="checkbox" checked id="rel-${type}" onchange="toggleRel('${type}', this.checked)">
+      <div class="rel-dot" style="background:${color}"></div>
+      <label for="rel-${type}" style="cursor:pointer;color:#9999bb">${label}</label>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleRel(type, checked) {
+  if (checked) visibleRels.add(type); else visibleRels.delete(type);
+  pathNodeIds = new Set();
+  buildGraph();
+}
+
+// ─── Legend ───────────────────────────────────────────────────────────────
+function buildLegend() {
+  const leg = document.getElementById('legend');
+  let html = '<div class="legend-title">Node Types</div>';
+  Object.entries(NODE_COLOR).forEach(([type, color]) => {
+    html += `<div class="legend-item"><div class="legend-dot" style="background:${color}"></div>${type}</div>`;
+  });
+  leg.innerHTML = html;
+}
+
+// ─── Character selects ────────────────────────────────────────────────────
+function buildSelects() {
+  const chars = RAW.nodes.filter(n => n.label === 'Character').sort((a,b) => a.name.localeCompare(b.name));
+  ['from-select','to-select'].forEach(id => {
+    const sel = document.getElementById(id);
+    chars.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name + (c.real_name ? ` (${c.real_name})` : '');
+      sel.appendChild(opt);
+    });
+  });
+  // Set defaults for demo
+  document.getElementById('from-select').value = 'superman';
+  document.getElementById('to-select').value = 'constantine';
+}
+
+// ─── Stats ────────────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('stat-nodes').textContent = RAW.nodes.length;
+  document.getElementById('stat-edges').textContent = RAW.links.length;
+  document.getElementById('stat-chars').textContent = RAW.nodes.filter(n => n.label === 'Character').length;
+  document.getElementById('stat-teams').textContent = RAW.nodes.filter(n => n.label === 'Team').length;
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────
+buildRelList();
+buildSelects();
+buildLegend();
+updateStats();
+buildGraph();
+</script>
+</body>
+</html>
